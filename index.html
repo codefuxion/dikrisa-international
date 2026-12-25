@@ -106,6 +106,98 @@ footer h2{font-family:'Fraunces',serif;font-size:24px;margin-bottom:8px}
 footer p{color:#CBD5E1;font-size:13.5px;line-height:1.7}
 @media(max-width:960px){nav.desktop-nav,.nav-cta-desktop{display:none}.menu-toggle{display:grid}.hero{grid-template-columns:1fr}.heroL{padding:32px 24px}.heroR{min-height:320px}.grid3{grid-template-columns:1fr 1fr}.portal{grid-template-columns:1fr}.portal-menu{flex-direction:row;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.portal-menu::-webkit-scrollbar{display:none}.portal-menu button{width:auto;flex-shrink:0}.portal-note{display:none}}
 @media(max-width:640px){.top-inner{justify-content:center;text-align:center;font-size:11px}.grid3,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:16px 10px}.stat b{font-size:22px}.steps{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:repeat(3,1fr);gap:8px}.kpi div{padding:12px 6px}.kpi b{font-size:20px}.float{flex-direction:column;align-items:flex-start;gap:10px}.float .btn{width:100%}.banner{flex-direction:column;align-items:flex-start}.banner .btn{width:100%}.bar{width:calc(100% - 24px);justify-content:space-between;padding-left:16px}.hero-btns .btn{width:100%}}
+
+/* ===== CODEFUXION RESPONSIVE FIX - PASTE AT END OF <style> ===== */
+* { max-width: 100%; }
+html, body { overflow-x: hidden !important; width: 100%; }
+img, video, iframe { max-width: 100%; height: auto; }
+
+/* 1. CONTAINER */
+.wrap, .nav-wrap, .top-inner { width: 100%; padding-left: 14px; padding-right: 14px; }
+
+/* 2. HEADER / NAV */
+header { width: 100%; }
+.logo h1 { font-size: 17px !important; line-height: 1.1; }
+.logo p { font-size: 8.5px !important; letter-spacing: 1.2px; }
+
+/* 3. HERO - MAIN PROBLEM */
+.hero { grid-template-columns: 1fr !important; gap: 14px !important; margin: 14px 0 !important; }
+.heroL { padding: 26px 20px !important; border-radius: 20px !important; }
+.heroL h2 { font-size: 32px !important; line-height: 1.05 !important; word-wrap: break-word; }
+.heroL p { font-size: 14px !important; }
+.hero-btns { flex-direction: column; }
+.hero-btns .btn, .hero-btns button { width: 100% !important; }
+.heroR { min-height: 300px !important; }
+.float { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
+.float .btn { width: 100% !important; }
+.badges span { font-size: 11px !important; }
+
+/* 4. ALL GRIDS -> 1 COLUMN ON PHONE */
+.grid3, .two, .stats, .steps, .kpi, .portal { grid-template-columns: 1fr !important; }
+.card img { height: 170px !important; }
+.card, .box { border-radius: 18px !important; }
+.box { padding: 18px 16px !important; }
+.box input, .box select, .box textarea { font-size: 16px !important; /* stops iPhone zoom */ }
+
+/* 5. BANNER */
+.banner { flex-direction: column !important; align-items: flex-start !important; }
+.banner .btn { width: 100% !important; }
+
+/* 6. PORTAL - BIGGEST PROBLEM */
+.portal { grid-template-columns: 1fr !important; }
+.side { width: 100% !important; padding: 16px !important; }
+.portal-menu { flex-direction: row !important; overflow-x: auto !important; padding-bottom: 6px !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.portal-menu::-webkit-scrollbar { display: none; }
+.portal-menu button { width: auto !important; flex-shrink: 0 !important; white-space: nowrap !important; }
+.portal-note { display: none !important; }
+
+/* 7. TABLES - MUST SCROLL, NOT BREAK */
+.table-wrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch; display: block !important; width: 100% !important; }
+table { min-width: 480px !important; display: table !important; }
+th, td { padding: 10px 8px !important; font-size: 13px !important; white-space: nowrap; }
+
+/* 8. FLOATING BAR + FOOTER */
+.bar { width: calc(100% - 24px) !important; left: 50% !important; transform: translateX(-50%) !important; padding: 8px 8px 8px 14px !important; gap: 8px !important; }
+.bar span { font-size: 12px !important; }
+.bar button { padding: 9px 14px !important; font-size: 12px !important; }
+footer { padding-bottom: 100px !important; }
+
+/* 9. MODAL */
+.modal { padding: 12px !important; }
+.sheet { width: 100% !important; max-width: 100% !important; padding: 18px 16px !important; border-radius: 20px !important; }
+
+/* 10. TABLET - 641px to 960px : 2 COLUMNS, NOT 1 */
+@media (min-width: 641px) and (max-width: 960px) {
+  .grid3 { grid-template-columns: 1fr 1fr !important; }
+  .stats { grid-template-columns: repeat(4, 1fr) !important; }
+  .hero { grid-template-columns: 1fr !important; }
+  .two { grid-template-columns: 1fr !important; }
+  .portal { grid-template-columns: 1fr !important; }
+  .hero-btns { flex-direction: row !important; }
+  .hero-btns .btn { width: auto !important; }
+}
+
+/* 11. DESKTOP - 961px+ : RESTORE ORIGINAL LAYOUT */
+@media (min-width: 961px) {
+  .hero { grid-template-columns: 1.08fr 0.92fr !important; }
+  .grid3 { grid-template-columns: repeat(3, 1fr) !important; }
+  .two { grid-template-columns: 1fr 1fr !important; }
+  .stats { grid-template-columns: repeat(4, 1fr) !important; }
+  .steps { grid-template-columns: repeat(4, 1fr) !important; }
+  .kpi { grid-template-columns: repeat(3, 1fr) !important; }
+  .portal { grid-template-columns: 270px 1fr !important; }
+  .portal-menu { flex-direction: column !important; overflow: visible !important; }
+  .portal-menu button { width: 100% !important; }
+  .portal-note { display: block !important; }
+  .hero-btns { flex-direction: row !important; }
+  .hero-btns .btn { width: auto !important; }
+  .float { flex-direction: row !important; align-items: center !important; }
+  .float .btn { width: auto !important; }
+  .banner { flex-direction: row !important; align-items: center !important; }
+  .banner .btn { width: auto !important; }
+  .heroL h2 { font-size: 54px !important; }
+}
+
 </style>
 </head>
 <body>
